@@ -1,0 +1,18 @@
+# Merge this service into your existing docker-compose.yml, on the same
+# network as your MQTT broker container. Replace `mosquitto` below with
+# your broker container's name/hostname, and set the network to whatever
+# your broker/Z2M/HA containers already share.
+
+services:
+  z2m-ha-bridge:
+    build: ./z2m-ha-bridge
+    container_name: z2m-ha-bridge
+    restart: unless-stopped
+    environment:
+      MQTT_URL: mqtt://mosquitto:1883
+      # MQTT_USERNAME: z2m
+      # MQTT_PASSWORD: changeme
+      # BASE_TOPIC: zigbee2mqtt
+      # DISCOVERY_TOPIC: homeassistant
+    networks:
+      - default # replace with the network mosquitto/zigbee2mqtt are on

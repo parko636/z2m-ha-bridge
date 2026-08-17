@@ -1,0 +1,18 @@
+{
+  "name": "z2m-ha-bridge",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Publishes Home Assistant MQTT discovery entities for Zigbee2MQTT exposes that Z2M's own discovery drops (e.g. min_brightness/max_brightness nested inside a light composite).",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js"
+  },
+  "dependencies": {
+    "mqtt": "^5.10.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.0",
+    "@types/node": "^22.0.0"
+  }
+}
